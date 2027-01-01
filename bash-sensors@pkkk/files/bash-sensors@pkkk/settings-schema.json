@@ -1,8 +1,89 @@
 {
-    "head": {
-        "type": "header",
-        "description": "Settings - Bash Sensors (write commands in Bash!)"
+    "layout": {
+        "type": "layout",
+        "pages": ["general-page", "commands-page", "icon-tooltip-page", "appearance-page"],
+
+        "general-page": {
+            "type": "page",
+            "title": "General",
+            "sections": ["general-settings", "save-settings"]
+        },
+        "commands-page": {
+            "type": "page",
+            "title": "Commands",
+            "sections": ["commands-settings", "applet-click-settings", "startup-settings", "save-settings"]
+        },
+        "icon-tooltip-page": {
+            "type": "page",
+            "title": "Icon & Tooltip",
+            "sections": ["icon-settings", "tooltip-settings", "save-settings"]
+        },
+        "appearance-page": {
+            "type": "page",
+            "title": "Appearance",
+            "sections": ["appearance-settings", "text-color-settings", "icon-color-settings", "background-color-settings", "save-settings"]
+        },
+
+        "general-settings": {
+            "type": "section",
+            "title": "General Settings",
+            "keys": ["title", "refreshInterval", "shell"]
+        },
+        "commands-settings": {
+            "type": "section",
+            "title": "Commands",
+            "keys": ["script1", "enableScript2", "script2"]
+        },
+        "applet-click-settings": {
+            "type": "section",
+            "title": "On Applet Click",
+            "keys": ["menuScript", "menuScriptDisplay"]
+        },
+        "startup-settings": {
+            "type": "section",
+            "title": "On Start-Up",
+            "keys": ["startupScript"]
+        },
+        "icon-settings": {
+            "type": "section",
+            "title": "Icon",
+            "keys": ["dynamicIcon", "iconScript"]
+        },
+        "tooltip-settings": {
+            "type": "section",
+            "title": "Tooltip",
+            "keys": ["dynamicTooltip", "tooltipScript"]
+        },
+        "appearance-settings": {
+            "type": "section",
+            "title": "Font",
+            "keys": ["monospace", "customColors"]
+        },
+        "text-color-settings": {
+            "type": "section",
+            "title": "Text Color",
+            "keys": ["dynamicTextColor", "textColorScript"],
+            "dependency": "customColors"
+        },
+        "icon-color-settings": {
+            "type": "section",
+            "title": "Icon Color",
+            "keys": ["dynamicIconColor", "iconColorScript"],
+            "dependency": "customColors"
+        },
+        "background-color-settings": {
+            "type": "section",
+            "title": "Background Color",
+            "keys": ["dynamicBackgroundColor", "backgroundColorScript"],
+            "dependency": "customColors"
+        },
+        "save-settings": {
+            "type": "section",
+            "title": "",
+            "keys": ["apply"]
+        }
     },
+
     "title": {
         "type": "entry",
         "default": "Bash sensors",
@@ -16,7 +97,8 @@
         "max": 3600,
         "step": 1,
         "units": "seconds",
-        "description": "Refresh interval [0 for no refresh]"
+        "description": "Refresh Interval",
+        "tooltip": "Set to 0 to disable refresh"
     },
     "shell": {
         "type": "entry",
@@ -24,138 +106,129 @@
         "description": "Shell",
         "tooltip": "Shell to be used ('-c' will be used to call commands)"
     },
-    "apply": {
-        "type": "button",
-        "description": "Save & Apply Settings",
-        "callback": "refresh_settings"
-    },
-    "head1": {
-        "type": "header",
-        "description": "Commands"
-    },
+
     "script1": {
         "type": "entry",
         "default": "echo 'hello, cinnamon!'",
-        "description": "Command 1",
-        "tooltip": "first line of output (use \\f for more lines)"
+        "description": "Command Line 1",
+        "tooltip": "Use \\f in output for newline"
     },
     "enableScript2": {
-        "type": "checkbox",
+        "type": "switch",
         "default": true,
-        "description": "Two-line mode (command 2 enabled)"
+        "description": "Two Line Mode",
+        "tooltip": "Enable second command"
     },
     "script2": {
         "type": "entry",
         "default": "echo 'configuration required'",
-        "description": "Command 2",
-        "tooltip": "second line of output (optional)",
+        "description": "Command Line 2 (optional)",
+        "tooltip": "Use \\f in output for newline",
         "dependency": "enableScript2"
     },
-    "monospace": {
-        "type": "checkbox",
-        "default": false,
-        "description": "Use monospace font"
+
+    "menuScript": {
+        "type": "entry",
+        "default": "sensors",
+        "description": "Left-Click Command",
+        "tooltip": "Command to run when the applet is left-clicked"
     },
-    "head2": {
-        "type": "header",
-        "description": "Icon"
+    "menuScriptDisplay": {
+        "type": "switch",
+        "default": true,
+        "description": "Show Command Output",
+        "tooltip": "Shows a popup notification with the output of the command"
     },
+
+    "startupScript": {
+        "type": "entry",
+        "default": "",
+        "description": "Start-Up Command",
+        "tooltip": "Command to run at start-up before the first refresh"
+    },
+
     "dynamicIcon": {
-        "type": "checkbox",
+        "type": "switch",
         "default": false,
-        "description": "Dynamic icon (use output of icon command as icon)"
+        "description": "Dynamic Icon",
+        "tooltip": "Use output of command as icon path"
     },
     "iconScript": {
         "type": "entry",
         "default": "",
-        "description": "Static icon or command returning the full path to an icon",
-        "tooltip": "command should return an icon (leave empty for no icon)"
+        "description": "Icon Path / Command",
+        "tooltip": "Leave empty for no icon"
     },
-    "head3": {
-        "type": "header",
-        "description": "Tooltip"
-    },
+
     "dynamicTooltip": {
-        "type": "checkbox",
+        "type": "switch",
         "default": false,
-        "description": "Dynamic tooltip (use output of tooltip command as tooltip)"
+        "description": "Dynamic Tooltip",
+        "tooltip": "Use output of command as tooltip text"
     },
     "tooltipScript": {
         "type": "entry",
         "default": "Bash sensors!",
-        "description": "Tooltip command or static tooltip text",
-        "tooltip": "tooltip (static or dynamic)"
+        "description": "Tooltip Text / Command",
+        "tooltip": "Leave empty for no tooltip"
     },
-    "head4": {
-        "type": "header",
-        "description": "Colors"
+
+    "monospace": {
+        "type": "switch",
+        "default": false,
+        "description": "Monospace Font",
+        "tooltip": "Make every character the same width"
     },
+
     "customColors": {
-        "type": "checkbox",
+        "type": "switch",
         "default": false,
-        "description": "Custom colors"
+        "description": "Custom Colors",
+        "tooltip": "Replace the default applet colors with your own"
     },
+
     "dynamicTextColor": {
-        "type": "checkbox",
+        "type": "switch",
         "default": false,
-        "description": "Dynamic text color (use output of command as text color)",
-        "dependency": "customColors"
+        "description": "Dynamic Text Color",
+        "tooltip": "Use output of command as text color"
     },
     "textColorScript": {
         "type": "entry",
         "default": "",
-        "description": "Text color command or static color string",
-        "tooltip": "static (e.g. #ffffff) or dynamic (e.g. echo white)",
-        "dependency": "customColors"
+        "description": "Text Color / Command (optional)",
+        "tooltip": "Static (e.g. #ffffff) or dynamic (e.g. echo white)"
     },
+
     "dynamicIconColor": {
-        "type": "checkbox",
+        "type": "switch",
         "default": false,
-        "description": "Dynamic icon color (use output of command as icon color)",
-        "dependency": "customColors"
+        "description": "Dynamic Icon Color",
+        "tooltip": "Use output of command as icon color"
     },
     "iconColorScript": {
         "type": "entry",
         "default": "",
-        "description": "Icon color command or static color string",
-        "tooltip": "static (e.g. #ffffff) or dynamic (e.g. echo white)",
-        "dependency": "customColors"
+        "description": "Icon Color / Command (optional)",
+        "tooltip": "Static (e.g. #ffffff) or dynamic (e.g. echo white)"
     },
+
     "dynamicBackgroundColor": {
-        "type": "checkbox",
+        "type": "switch",
         "default": false,
-        "description": "Dynamic background color (use output of command as background color)",
-        "dependency": "customColors"
+        "description": "Dynamic Background Color",
+        "tooltip": "Use output of command as background color"
     },
     "backgroundColorScript": {
         "type": "entry",
         "default": "",
-        "description": "Background color command or static color string",
-        "tooltip": "static (e.g. #ffffff) or dynamic (e.g. echo white)",
-        "dependency": "customColors"
+        "description": "Background Color / Command (optional)",
+        "tooltip": "Static (e.g. #ffffff) or dynamic (e.g. echo white)"
     },
-    "head5": {
-        "type": "header",
-        "description": "Command on applet click"
-    },
-    "menuScript": {
-        "type": "entry",
-        "default": "sensors",
-        "description": "Menu command (on applet left-click)",
-        "tooltip": "allows to display lots of information in popup menu"
-    },
-    "menuScriptDisplay": {
-        "type": "checkbox",
-        "default": true,
-        "description": "Display output of menu command"
-    },
-    "head6": {
-        "type": "header",
-        "description": "Command on start-up"
-    },
-    "startupScript": {
-        "type": "entry",
-        "default": "",
-        "description": "Command run at start-up"
+
+    "apply": {
+        "type": "button",
+        "description": "Apply & Refresh",
+        "callback": "refresh_settings"
     }
 }
