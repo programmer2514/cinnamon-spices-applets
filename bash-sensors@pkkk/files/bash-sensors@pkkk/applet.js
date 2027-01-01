@@ -1,10 +1,6 @@
 const Applet = imports.ui.applet;
 const GLib = imports.gi.GLib;
 const Gtk = imports.gi.Gtk;
-const Lang = imports.lang;
-const Mainloop = imports.mainloop;
-const PopupMenu = imports.ui.popupMenu;
-const St = imports.gi.St;
 const Settings = imports.ui.settings;
 const Util = imports.misc.util;
 const Gettext = imports.gettext;
@@ -31,20 +27,13 @@ MyApplet.prototype = {
             this.path = metadata.path;
             this.settings = new Settings.AppletSettings(this, UUID, instance_id);
 
-            this.menuManager = new PopupMenu.PopupMenuManager(this);
-            this.menu = new Applet.AppletPopupMenu(this, orientation);
-            let section = new PopupMenu.PopupMenuSection('PopupMenuSection');
-            let item = new PopupMenu.PopupMenuItem('');
-            this.menuLabel = new St.Label({text: '<init>'});
-
             this.bind_settings();
 
-            this.wait_for_clicked_cmd = false;
             this.wait_for_label_cmd = [false, false];
             this.wait_for_icon_cmd = false;
             this.wait_for_tooltip_cmd = false;
             this.wait_for_startup_cmd = false;
-            this.labels = ['', '',]
+            this.labels = ['', '']
 
             if (this.startupScript && this.startupScript.trim()) {
                 this.wait_for_startup_cmd = true;
@@ -52,13 +41,6 @@ MyApplet.prototype = {
             }
 
             this.autoupdate();
-
-            item.addActor(this.menuLabel);
-            section.addMenuItem(item);
-
-            this.menu.addMenuItem(section);
-            this.menuManager.addMenu(this.menu);
-
             this.initialized = true;
         }
         catch (e) {
@@ -67,35 +49,22 @@ MyApplet.prototype = {
     },
 
     on_applet_clicked: function (event) {
-        if (!this.menu.isOpen) {
-            if(this.menu.setCustomStyleClass) {
-                this.menu.setCustomStyleClass("click");
-            }
-            else if(this.menu.actor.add_style_class_name) {
-                this.menu.actor.add_style_class_name("click");
-            }
-            if (!this.wait_for_clicked_cmd) {
-                this.wait_for_clicked_cmd = true;
-            let cmd = (this.menuScript && this.menuScript.trim()) ? this.menuScript : this.script1;
-                Util.spawnCommandLineAsyncIO('', this.update_clicked.bind(this), { argv:  [this.shell, '-c', cmd] });
-            } else {
-                this.menuLabel.set_text(_("Error: Still waiting for command to finish!"));
-            }
-        }
-
-        this.update();
+        Util.spawnCommandLineAsyncIO('', this.update_clicked.bind(this), { argv: [this.shell, '-c', this.menuScript] });
     },
 
     update_clicked: function (cmd_output, cmd_error, cmd_exit_code) {
-        if(cmd_exit_code != 0) {
+        if (cmd_exit_code != 0) {
             global.logError("[bash-sensors@pkkk]: update_clicked: command failed with error:\n" + cmd_error);
-        } else {
-            if (this.menuScriptDisplay) {
-                Main.notify(this.title, cmd_output.toString().trimRight());
-            }
+            return;
         }
-        this.wait_for_clicked_cmd = false;
-        this.update();
+
+        if (this.menuScriptDisplay) {
+            Main.notify(this.title, cmd_output.toString().trimRight());
+        }
+
+        if (this.menuScriptUpdate) {
+            this.update();
+        }
     },
 
     update_cmd1: function (cmd_output, cmd_error, cmd_exit_code) {
@@ -310,7 +279,7 @@ MyApplet.prototype = {
                          "dynamicTextColor", "textColorScript",
                          "dynamicIconColor", "iconColorScript",
                          "dynamicBackgroundColor", "backgroundColorScript",
-                         "menuScript", "menuScriptDisplay",
+                         "menuScript", "menuScriptUpdate", "menuScriptDisplay",
                          "startupScript"]) {
             this.settings.bind(str, `_setting_${str}`, null, null);
         }

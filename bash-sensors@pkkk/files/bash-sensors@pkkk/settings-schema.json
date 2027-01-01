@@ -37,7 +37,7 @@
         "applet-click-settings": {
             "type": "section",
             "title": "On Applet Click",
-            "keys": ["menuScript", "menuScriptDisplay"]
+            "keys": ["menuScriptUpdate", "menuScript", "menuScriptDisplay"]
         },
         "startup-settings": {
             "type": "section",
@@ -87,7 +87,7 @@
     "title": {
         "type": "entry",
         "default": "Bash sensors",
-        "description": "Title",
+        "description": "Notification Title",
         "tooltip": "Title used when displaying notifications"
     },
     "refreshInterval": {
@@ -127,17 +127,23 @@
         "dependency": "enableScript2"
     },
 
+    "menuScriptUpdate": {
+        "type": "switch",
+        "default": true,
+        "description": "Refresh On Click",
+        "tooltip": "Refresh the label commands when the applet is left-clicked"
+    },
     "menuScript": {
         "type": "entry",
         "default": "sensors",
-        "description": "Left-Click Command",
+        "description": "On-Click Command",
         "tooltip": "Command to run when the applet is left-clicked"
     },
     "menuScriptDisplay": {
         "type": "switch",
         "default": true,
-        "description": "Show Command Output",
-        "tooltip": "Shows a popup notification with the output of the command"
+        "description": "Show On-Click Command Output",
+        "tooltip": "Shows a notification with the output of the command"
     },
 
     "startupScript": {
